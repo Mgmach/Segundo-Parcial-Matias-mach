@@ -96,7 +96,7 @@ def cargar_datos_csv(nombre_archivo:str) -> list:
 def elejir_carga() -> tuple:
     notas = []
     es_manual = False
-    eleccion = ingresar_entero_rango("Desea: 1.Cargar Notas de forma Manual. o 2.Cargar desde el archivo csv: ", "Elija una de las opciones.", 1, 3)
+    eleccion = ingresar_entero_rango("Desea: 1.Cargar Notas de forma Manual. o 2.Cargar desde el archivo csv: ", "Elija una de las opciones.", 1, 2)
     if eleccion == 1:
         notas = cargar_notas_manual()
         es_manual = True
@@ -134,3 +134,31 @@ def guardar_csv(lista_alumnos: list) -> None:
                 if j < len(lista_alumnos[i]) - 1:
                     linea += ","
             archivo.write(linea + "\n")
+
+def mostrar_porcentaje(lista_alumnos: list) -> None:
+    total = len(lista_alumnos)
+    desaprobados = buscar_por_nota_menor(lista_alumnos, 7)
+    cantidad_desaprobados = len(desaprobados)
+    cantidad_aprobados = total - cantidad_desaprobados
+
+    porcentaje_aprobados = (cantidad_aprobados * 100) / total
+    porcentaje_desaprobados = (cantidad_desaprobados * 100) / total
+
+    print(f"Aprobados: {porcentaje_aprobados}%")
+    print(f"Desaprobados: {porcentaje_desaprobados}%")
+
+def mostrar_mejor_trimestre(lista_alumnos:list) -> None:
+    promedio_1 = calcular_promedio_columna(lista_alumnos, 0)
+    promedio_2 = calcular_promedio_columna(lista_alumnos, 1)
+    promedio_3 = calcular_promedio_columna(lista_alumnos, 2)
+
+    promedios = [promedio_1, promedio_2, promedio_3]
+
+    maximo = promedios[0]
+    for i in range(len(promedios)):
+        if promedios[i] > maximo:
+            maximo = promedios[i]
+
+    for i in range(len(promedios)):
+        if promedios[i] == maximo:
+            print(f"Trimestre {i + 1} con promedio de: {promedios[i]}")
