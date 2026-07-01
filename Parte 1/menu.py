@@ -29,7 +29,7 @@ def iniciar_menu() -> None:
             print("Saliendo del sistema...")
             break
 
-        if eleccion != 1 and not datos_cargados and not (eleccion == 11 or eleccion == 12):
+        if eleccion != 1 and not datos_cargados:
             print("Primero debe cargar los datos de los votos.")
         else:
             match eleccion:
